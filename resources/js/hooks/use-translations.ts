@@ -7,11 +7,13 @@ export default function useTranslations() {
     const isArabic = currentLanguage === 'ar';
     const { t: tCommon } = useTranslation("common")
     const { t: tAuth } = useTranslation("auth")
+    const { t: tPlaces } = useTranslation("places")
     return {
         t, 
         i18n, 
         isArabic,
         tCommon,
-        tAuth
+        tAuth,
+        tPlaces
     }
 }

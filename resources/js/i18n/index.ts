@@ -7,10 +7,12 @@ import ar from './locales/ar.json'
 // Arabic Files
 import arCommon from './locales/ar/common.json'
 import arAuth from './locales/ar/auth.json'
+import arPlaces from './locales/ar/places.json'
 
 // English Files
 import enCommon from './locales/en/common.json'
 import enAuth from './locales/en/auth.json'
+import enPlaces from './locales/en/places.json'
 
 
 i18n
@@ -20,11 +22,13 @@ i18n
     resources: {
       en: { 
         common: enCommon,
-        auth:enAuth 
+        auth:enAuth,
+        places:enPlaces
       },
       ar: { 
         common: arCommon,
-        auth:arAuth 
+        auth:arAuth,
+        places:arPlaces
       },
     },
     lng: 'ar',
@@ -32,7 +36,8 @@ i18n
     defaultNS: 'common',
         ns: [
           'common',
-          'auth'
+          'auth',
+          'places'
         ],
     interpolation: {
       escapeValue: false,
