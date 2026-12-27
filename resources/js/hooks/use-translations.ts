@@ -9,6 +9,7 @@ export default function useTranslations() {
     const { t: tAuth } = useTranslation("auth")
     const { t: tPlaces } = useTranslation("places")
     const { t: tCategories } = useTranslation("categories")
+    const { t: tAds } = useTranslation("ads")
     return {
         t, 
         i18n, 
@@ -16,6 +17,7 @@ export default function useTranslations() {
         tCommon,
         tAuth,
         tPlaces,
-        tCategories
+        tCategories,
+        tAds
     }
 }

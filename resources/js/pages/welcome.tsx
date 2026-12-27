@@ -1,10 +1,15 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { dashboard, login } from '@/routes';
 import { register } from '@/routes';
+import useCategories from '@/hooks/categories/use-categories';
+import usePlaces from '@/hooks/places/use-places';
 
 export default function Welcome() {
     const { auth } = usePage().props;
-
+    const {categories}=useCategories()
+    const {places}=usePlaces()
+console.log("categories",categories)
+console.log("places",places)
     return (
         <>
             <Head title="Welcome" />

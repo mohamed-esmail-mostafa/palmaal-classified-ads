@@ -12,3 +12,4 @@ require __DIR__.'/settings.php';
 require __DIR__.'/web/settings.php';
 require __DIR__.'/web/places.php';
 require __DIR__.'/web/categories.php';
+require __DIR__.'/web/ads.php';
