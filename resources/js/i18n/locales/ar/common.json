@@ -1,6 +1,7 @@
 {
     "settings": "الإعدادات",
     "places": "الأماكن",
+    "categories": "التصنيفات",
     "add_setting": "إضافة إعداد",
     "edit_setting": "تعديل الإعداد",
     "settings_description": "إدارة إعدادات الموقع.",

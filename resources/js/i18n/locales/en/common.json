@@ -1,6 +1,7 @@
 {
     "settings": "Settings",
     "places": "Places",
+    "categories": "Categories",
     "add_setting": "Add Setting",
     "edit_setting": "Edit Setting",
     "settings_description": "Manage your website settings.",

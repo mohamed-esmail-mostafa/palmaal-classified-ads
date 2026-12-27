@@ -8,12 +8,14 @@ export default function useTranslations() {
     const { t: tCommon } = useTranslation("common")
     const { t: tAuth } = useTranslation("auth")
     const { t: tPlaces } = useTranslation("places")
+    const { t: tCategories } = useTranslation("categories")
     return {
         t, 
         i18n, 
         isArabic,
         tCommon,
         tAuth,
-        tPlaces
+        tPlaces,
+        tCategories
     }
 }
