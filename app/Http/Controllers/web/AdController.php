@@ -33,4 +33,9 @@ class AdController extends Controller
 
         return back();
     }
+
+
+    public function adminShowAds(){
+        return Inertia::render("ads/index");
+    }
 }

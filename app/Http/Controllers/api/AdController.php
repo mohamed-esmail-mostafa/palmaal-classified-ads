@@ -29,4 +29,10 @@ class AdController extends Controller
             'data' => $ad,
         ], 201);
     }
+
+
+    // getAds
+    public function getAds(){
+        return $this->adService->getAds();
+    }
 }

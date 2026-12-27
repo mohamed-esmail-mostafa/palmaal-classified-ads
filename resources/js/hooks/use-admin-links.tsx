@@ -1,4 +1,4 @@
-import { Building2, CassetteTape, IconNode,Settings2,Settings2Icon,ShoppingBag } from 'lucide-react'
+import { Axis3D, Building2, CassetteTape, IconNode,Settings2,Settings2Icon,ShoppingBag } from 'lucide-react'
 import React from 'react'
 import useTranslations from './use-translations'
 
@@ -22,6 +22,12 @@ export default function useAdminLinks() {
             href: '/categories/page',
             icon: CassetteTape,
             label:tCommon("categories")
+        },
+        {
+            key: 'show-all-ads',
+            href: '/admin/show/ads',
+            icon: Axis3D,
+            label:tCommon("show-ads")
         },
     ]
   return {

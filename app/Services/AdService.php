@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
+use Illuminate\Database\Eloquent\Builder;
 
 class AdService
 {
@@ -186,4 +187,25 @@ class AdService
 
         return $type === 'paid' ? 'paid' : 'free';
     }
+
+
+
+    public function getAds(?string $search = null)
+{
+    return Ad::query()
+        ->with('images')
+        ->when($search, function (Builder $query, string $search) {
+            $query->where(function (Builder $query) use ($search) {
+                $query->where('title', 'like', "%{$search}%")
+                    ->orWhere('reference_number', 'like', "%{$search}%")
+                    ->orWhere('name', 'like', "%{$search}%")
+                    ->orWhere('phone', 'like', "%{$search}%")
+                    ->orWhere('email', 'like', "%{$search}%")
+                    ->orWhere('description', 'like', "%{$search}%");
+            });
+        })
+        ->latest()
+        ->paginate(10)
+        ->withQueryString();
+}
 }
