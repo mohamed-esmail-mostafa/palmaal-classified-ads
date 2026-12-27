@@ -13,6 +13,22 @@ return new class extends Migration
     {
         Schema::create('banners', function (Blueprint $table) {
             $table->id();
+            // Content
+            $table->string('title');
+            $table->text('description')->nullable();
+
+            // Image
+            $table->string('image');
+            $table->string('image_id');
+
+            // Button
+            $table->string('button_text')->nullable();
+            $table->string('button_url')->nullable();
+
+            // Display settings
+            $table->unsignedInteger('sort_order')->default(0);
+            $table->boolean('is_active')->default(true);
+
             $table->timestamps();
         });
     }

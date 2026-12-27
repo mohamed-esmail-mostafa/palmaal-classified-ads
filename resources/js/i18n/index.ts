@@ -11,6 +11,7 @@ import arPlaces from './locales/ar/places.json'
 import arCategories from './locales/ar/categories.json'
 import arAds from './locales/ar/ads.json'
 import arHome from './locales/ar/home.json'
+import arBanners from './locales/ar/banners.json'
 
 // English Files
 import enCommon from './locales/en/common.json'
@@ -19,6 +20,7 @@ import enPlaces from './locales/en/places.json'
 import enCategories from './locales/en/categories.json'
 import enAds from './locales/en/ads.json'
 import enHome from './locales/en/home.json'
+import enBanners from './locales/en/banners.json'
 
 
 i18n
@@ -32,7 +34,8 @@ i18n
         places:enPlaces,
         categories:enCategories,
         ads:enAds,
-        home:enHome
+        home:enHome,
+        banners:enBanners
       },
       ar: { 
         common: arCommon,
@@ -40,7 +43,8 @@ i18n
         places:arPlaces,
         categories:arCategories,
         ads:arAds,
-        home:arHome
+        home:arHome,
+        banners:arBanners
       },
     },
     lng: 'ar',
@@ -52,7 +56,8 @@ i18n
           'places',
           'categories',
           'ads',
-          'home'
+          'home',
+          'banners'
         ],
     interpolation: {
       escapeValue: false,

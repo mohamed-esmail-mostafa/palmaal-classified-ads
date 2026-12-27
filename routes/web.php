@@ -8,7 +8,6 @@ use Inertia\Inertia;
 //     return Inertia::render("home/index");
 // });
 
-
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::inertia('dashboard', 'dashboard')->name('dashboard');
 });
@@ -19,3 +18,4 @@ require __DIR__.'/web/settings.php';
 require __DIR__.'/web/places.php';
 require __DIR__.'/web/categories.php';
 require __DIR__.'/web/ads.php';
+require __DIR__.'/web/banners.php';
