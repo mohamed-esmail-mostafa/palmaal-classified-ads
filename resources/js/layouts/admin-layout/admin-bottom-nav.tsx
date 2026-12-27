@@ -1,11 +1,13 @@
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from '@/components/ui/sheet'
 import useAdminLinks from '@/hooks/use-admin-links'
+import useTranslations from '@/hooks/use-translations'
 import { Link } from '@inertiajs/react'
 import { Home, LayoutGrid, User } from 'lucide-react'
 import React from 'react'
 
 export default function AdminBottomNav() {
     const {adminLinks}=useAdminLinks()
+    const {tCommon}=useTranslations()
   return (
       <div className="fixed inset-x-0 bottom-0 z-50 md:hidden">
             <div className="relative h-20">
@@ -125,7 +127,7 @@ export default function AdminBottomNav() {
                         </SheetHeader>
 
                         <div className="grid grid-cols-3 gap-3">
-                            {/* {sheetItems.map((item) => {
+                            {adminLinks.map((item) => {
                                 const Icon = item.icon
 
                                 return (
@@ -169,11 +171,11 @@ export default function AdminBottomNav() {
                                                 font-medium
                                             "
                                         >
-                                            {t(item.key)}
+                                            {tCommon(item.key)}
                                         </span>
                                     </Link>
                                 )
-                            })} */}
+                            })}
                         </div>
                     </SheetContent>
                 </Sheet>
