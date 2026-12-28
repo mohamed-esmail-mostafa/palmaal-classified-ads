@@ -10,3 +10,4 @@ Route::get('/user', function (Request $request) {
 require __DIR__.'/api/categories.php';
 require __DIR__.'/api/places.php';
 require __DIR__.'/api/ads.php';
+require __DIR__.'/api/banners.php';
