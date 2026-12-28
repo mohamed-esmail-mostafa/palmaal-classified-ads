@@ -131,3 +131,66 @@ test('create ad validates required title and valid category', function () {
         'price' => '-5',
     ])->assertSessionHasErrors(['title', 'category_id', 'price']);
 });
+
+test('admin ads page renders and api filters ads by search status and type', function () {
+    $this->get('/admin/show/ads')
+        ->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->component('ads/index')
+        );
+
+    Ad::factory()->create([
+        'title' => 'Approved Villa',
+        'status' => 'approved',
+        'type' => 'paid',
+    ]);
+    Ad::factory()->create([
+        'title' => 'Pending Bike',
+        'status' => 'pending',
+        'type' => 'free',
+    ]);
+
+    $this->getJson('/api/get/ads?search=Villa&status=approved&type=paid')
+        ->assertOk()
+        ->assertJsonCount(1, 'data')
+        ->assertJsonPath('data.0.title', 'Approved Villa');
+});
+
+test('admin can moderate update and delete an ad with cloudinary cleanup', function () {
+    $ad = Ad::factory()->create([
+        'status' => 'pending',
+        'published' => false,
+        'featured' => false,
+    ]);
+
+    $ad->images()->create([
+        'image' => 'https://res.cloudinary.com/demo/image/upload/v1/ads/sample.webp',
+        'image_id' => 'ads/sample',
+        'type' => 'image',
+        'size' => '1024',
+    ]);
+
+    $this->put("/admin/ads/{$ad->id}", [
+        'status' => 'approved',
+        'featured' => true,
+    ])->assertRedirect();
+
+    $this->assertDatabaseHas('ads', [
+        'id' => $ad->id,
+        'status' => 'approved',
+        'published' => true,
+        'featured' => true,
+    ]);
+
+    $mock = Mockery::mock(CloudinaryService::class)->makePartial();
+    $mock->shouldReceive('deleteFromCloudinary')
+        ->once()
+        ->with('ads/sample')
+        ->andReturn(true);
+    $this->app->instance(CloudinaryService::class, $mock);
+
+    $this->delete("/admin/ads/{$ad->id}")
+        ->assertRedirect();
+
+    $this->assertDatabaseMissing('ads', ['id' => $ad->id]);
+});

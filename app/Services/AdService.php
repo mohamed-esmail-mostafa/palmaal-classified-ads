@@ -4,12 +4,13 @@ namespace App\Services;
 
 use App\Models\Ad;
 use App\Models\User;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
 use Throwable;
-use Illuminate\Database\Eloquent\Builder;
 
 class AdService
 {
@@ -188,24 +189,125 @@ class AdService
         return $type === 'paid' ? 'paid' : 'free';
     }
 
+    /**
+     * @return LengthAwarePaginator<int, Ad>
+     */
+    public function getAds(
+        ?string $search = null,
+        ?string $status = null,
+        ?string $type = null,
+        int $perPage = 10,
+    ): LengthAwarePaginator {
+        return Ad::query()
+            ->with(['images', 'category', 'place'])
+            ->when($search, function (Builder $query, string $search): void {
+                $query->where(function (Builder $query) use ($search): void {
+                    $query->where('title', 'like', "%{$search}%")
+                        ->orWhere('reference_number', 'like', "%{$search}%")
+                        ->orWhere('browser_id', 'like', "%{$search}%")
+                        ->orWhere('name', 'like', "%{$search}%")
+                        ->orWhere('phone', 'like', "%{$search}%")
+                        ->orWhere('email', 'like', "%{$search}%")
+                        ->orWhere('description', 'like', "%{$search}%");
+                });
+            })
+            ->when($status && in_array($status, ['pending', 'approved', 'rejected'], true), function (Builder $query) use ($status): void {
+                $query->where('status', $status);
+            })
+            ->when($type && in_array($type, ['free', 'paid'], true), function (Builder $query) use ($type): void {
+                $query->where('type', $type);
+            })
+            ->latest('id')
+            ->paginate(max(1, min($perPage, 50)))
+            ->withQueryString();
+    }
 
+    /**
+     * @param  array<string, mixed>  $data
+     */
+    public function updateAd(Ad $ad, array $data): Ad
+    {
+        $attributes = [];
 
-    public function getAds(?string $search = null)
-{
-    return Ad::query()
-        ->with('images')
-        ->when($search, function (Builder $query, string $search) {
-            $query->where(function (Builder $query) use ($search) {
-                $query->where('title', 'like', "%{$search}%")
-                    ->orWhere('reference_number', 'like', "%{$search}%")
-                    ->orWhere('name', 'like', "%{$search}%")
-                    ->orWhere('phone', 'like', "%{$search}%")
-                    ->orWhere('email', 'like', "%{$search}%")
-                    ->orWhere('description', 'like', "%{$search}%");
-            });
-        })
-        ->latest()
-        ->paginate(10)
-        ->withQueryString();
-}
+        if (array_key_exists('title', $data)) {
+            $title = $this->normalizeString($data, 'title');
+            if ($title !== null) {
+                $attributes['title'] = $title;
+            }
+        }
+
+        if (array_key_exists('category_id', $data)) {
+            $attributes['category_id'] = $this->normalizeInt($data, 'category_id');
+        }
+
+        if (array_key_exists('place_id', $data)) {
+            $attributes['place_id'] = $this->normalizeInt($data, 'place_id');
+        }
+
+        if (array_key_exists('price', $data)) {
+            $attributes['price'] = $this->normalizeDecimal($data, 'price');
+        }
+
+        if (array_key_exists('description', $data)) {
+            $attributes['description'] = $this->normalizeString($data, 'description');
+        }
+
+        if (array_key_exists('type', $data)) {
+            $attributes['type'] = $this->normalizeType($data);
+        }
+
+        if (array_key_exists('status', $data)) {
+            $status = $data['status'];
+            if (is_string($status) && in_array($status, ['pending', 'approved', 'rejected'], true)) {
+                $attributes['status'] = $status;
+                if ($status === 'approved' && ! array_key_exists('published', $data)) {
+                    $attributes['published'] = true;
+                } elseif ($status === 'rejected' && ! array_key_exists('published', $data)) {
+                    $attributes['published'] = false;
+                }
+            }
+        }
+
+        if (array_key_exists('featured', $data)) {
+            $attributes['featured'] = filter_var($data['featured'], FILTER_VALIDATE_BOOLEAN);
+        }
+
+        if (array_key_exists('published', $data)) {
+            $attributes['published'] = filter_var($data['published'], FILTER_VALIDATE_BOOLEAN);
+        }
+
+        if (array_key_exists('reason', $data)) {
+            $attributes['reason'] = $this->normalizeString($data, 'reason');
+        }
+
+        if (array_key_exists('start_date', $data)) {
+            $attributes['start_date'] = $this->normalizeString($data, 'start_date');
+        }
+
+        if (array_key_exists('end_date', $data)) {
+            $attributes['end_date'] = $this->normalizeString($data, 'end_date');
+        }
+
+        if ($attributes !== []) {
+            $ad->update($attributes);
+        }
+
+        return $ad->fresh(['images', 'category', 'place']) ?? $ad;
+    }
+
+    public function deleteAd(Ad $ad): void
+    {
+        $ad->loadMissing('images');
+
+        foreach ($ad->images as $image) {
+            $publicId = $image->image_id
+                ?: $this->cloudinaryService->extractPublicIdFromUrl($image->image);
+
+            if ($publicId) {
+                $this->cloudinaryService->deleteFromCloudinary($publicId);
+            }
+        }
+
+        $ad->delete();
+    }
 }

@@ -4,6 +4,7 @@ namespace App\Http\Requests;
 
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class UpdateAdRequest extends FormRequest
 {
@@ -12,7 +13,7 @@ class UpdateAdRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return false;
+        return true;
     }
 
     /**
@@ -23,7 +24,18 @@ class UpdateAdRequest extends FormRequest
     public function rules(): array
     {
         return [
-            //
+            'title' => ['sometimes', 'required', 'string', 'max:255'],
+            'category_id' => ['sometimes', 'nullable', 'integer', Rule::exists('categories', 'id')],
+            'place_id' => ['sometimes', 'nullable', 'integer', Rule::exists('places', 'id')],
+            'price' => ['sometimes', 'nullable', 'numeric', 'min:0'],
+            'description' => ['sometimes', 'nullable', 'string'],
+            'type' => ['sometimes', 'required', 'string', Rule::in(['free', 'paid'])],
+            'status' => ['sometimes', 'required', 'string', Rule::in(['pending', 'approved', 'rejected'])],
+            'featured' => ['sometimes', 'boolean'],
+            'published' => ['sometimes', 'boolean'],
+            'reason' => ['sometimes', 'nullable', 'string', 'max:255'],
+            'start_date' => ['sometimes', 'nullable', 'date'],
+            'end_date' => ['sometimes', 'nullable', 'date', 'after_or_equal:start_date'],
         ];
     }
 }

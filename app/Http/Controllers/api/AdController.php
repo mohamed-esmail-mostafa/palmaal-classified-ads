@@ -4,8 +4,11 @@ namespace App\Http\Controllers\api;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAdRequest;
+use App\Models\Ad;
 use App\Services\AdService;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class AdController extends Controller
 {
@@ -30,9 +33,16 @@ class AdController extends Controller
         ], 201);
     }
 
+    /**
+     * @return LengthAwarePaginator<int, Ad>
+     */
+    public function getAds(Request $request): LengthAwarePaginator
+    {
+        $search = $request->string('search')->toString() ?: null;
+        $status = $request->string('status')->toString() ?: null;
+        $type = $request->string('type')->toString() ?: null;
+        $perPage = $request->integer('per_page', 10);
 
-    // getAds
-    public function getAds(){
-        return $this->adService->getAds();
+        return $this->adService->getAds($search, $status, $type, $perPage);
     }
 }
