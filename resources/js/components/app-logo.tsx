@@ -1,4 +1,4 @@
-import { usePage } from '@inertiajs/react';
+import { Link, usePage } from '@inertiajs/react';
 
 import AppLogoIcon from '@/components/app-logo-icon';
 import useSettings from '@/hooks/settings/use-settings';
@@ -6,7 +6,6 @@ import useSettings from '@/hooks/settings/use-settings';
 export default function AppLogo() {
     const { name } = usePage().props;
     const { getSettingValue, getSetting , settings} = useSettings();
-    // const logo = getSetting('logo');
     const logo = getSettingValue('logo', 'Logo');
     const app_name = getSettingValue('siteNameAr', 'Site Name');
     return (
@@ -19,7 +18,9 @@ export default function AppLogo() {
                     {name}
                 </span>
             </div> */}
-            <img src={logo} alt={app_name} />
+          <Link href={"/"}>
+            <img src={logo} alt={app_name} className='w-18' />
+          </Link>
         </>
     );
 }
