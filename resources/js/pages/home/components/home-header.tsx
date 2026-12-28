@@ -7,6 +7,7 @@ import useImports from '@/hooks/use-imports';
 import useTranslations from '@/hooks/use-translations';
 import { createAdPage } from '@/actions/App/Http/Controllers/web/AdController';
 import { home } from '@/routes';
+import AppLogo from '@/components/app-logo';
 
 interface HomeHeaderProps {
     searchQuery: string;
@@ -24,7 +25,7 @@ export default function HomeHeader({
         <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/95 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
                 {/* Brand */}
-                <Link
+                {/* <Link
                     href={home()}
                     className="flex shrink-0 items-center gap-2.5"
                 >
@@ -34,7 +35,8 @@ export default function HomeHeader({
                     <span className="text-lg font-bold tracking-tight text-foreground">
                         {tHome('brand_name')}
                     </span>
-                </Link>
+                </Link> */}
+                <AppLogo />
 
                 {/* Search Bar */}
                 <div className="order-3 w-full md:order-2 md:max-w-md md:flex-1 lg:max-w-xl">

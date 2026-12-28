@@ -16,3 +16,14 @@ declare module '@inertiajs/core' {
         };
     }
 }
+
+declare module '@inertiajs/core' {
+    interface PageProps {
+        name: string;
+        auth: {
+            user: any;
+        };
+        sidebarOpen: boolean;
+        settings: Setting[];
+    }
+}

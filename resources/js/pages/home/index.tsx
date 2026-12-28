@@ -21,10 +21,11 @@ import {
     type HomeCategory,
     type HomePlace,
 } from './components/home-types';
-import useBanners from '@/hooks/banners/use-banners';
+import useSettings from '@/hooks/settings/use-settings';
 
 export default function HomePage() {
     const { isArabic, tHome } = useTranslations();
+
 
     const { ads, adsIsLoading, adsIsError, adsRefetch } = useAds();
     const {
