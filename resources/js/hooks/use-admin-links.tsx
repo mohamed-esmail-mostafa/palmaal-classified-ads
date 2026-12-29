@@ -35,6 +35,12 @@ export default function useAdminLinks() {
             icon: Axis3D,
             label:tCommon("banners")
         },
+        {
+            key: 'ads-purpose',
+            href: '/ads/purpose/page',
+            icon: Axis3D,
+            label:tCommon("ads-purpose")
+        },
     ]
   return {
     adminLinks

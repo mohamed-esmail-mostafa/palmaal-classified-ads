@@ -22,10 +22,13 @@ import {
     type AdPlace,
     type CreateAdFormValues,
 } from './components/ad-types';
+import useAdPurpose from '@/hooks/ads-purpose/use-ad-purpose';
 
 export default function CreateAdPage() {
     const { auth } = useAuth();
     const { isArabic, tAds } = useTranslations();
+    const {adsPurpose}=useAdPurpose()
+    console.log("adsPurpose",adsPurpose)
 
     const {
         categories,
