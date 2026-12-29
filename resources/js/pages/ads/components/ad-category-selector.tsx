@@ -180,7 +180,7 @@ export default function AdCategorySelector({
                                                 onSelectCategoryId(value);
                                             }}
                                         >
-                                            <SelectTrigger
+                                            <SelectTrigger className='w-full'
                                                 aria-invalid={Boolean(
                                                     isRoot && categoryError,
                                                 )}
@@ -284,7 +284,7 @@ export default function AdCategorySelector({
                                 );
                             }}
                         >
-                            <SelectTrigger>
+                            <SelectTrigger className='w-full'>
                                 <SelectValue
                                     placeholder={tAds('select_place')}
                                 />

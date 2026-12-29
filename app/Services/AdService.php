@@ -22,6 +22,7 @@ class AdService
      */
     public function create(array $data, array $images = [], ?User $user = null): Ad
     {
+      
         $uploadedPublicIds = [];
 
         try {
@@ -38,6 +39,7 @@ class AdService
                     'user_id' => $user?->id,
                     'category_id' => $this->normalizeInt($data, 'category_id'),
                     'place_id' => $this->normalizeInt($data, 'place_id'),
+                    'ad_purpose_id'=> $this->normalizeInt($data, 'ad_purpose_id'),
                     'reference_number' => $referenceNumber,
                     'browser_id' => $browserId,
                     'name' => $this->normalizeString($data, 'name') ?? $user?->name,

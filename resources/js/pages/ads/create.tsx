@@ -23,6 +23,7 @@ import {
     type CreateAdFormValues,
 } from './components/ad-types';
 import useAdPurpose from '@/hooks/ads-purpose/use-ad-purpose';
+import AdPurposeSection from './components/ad-purpose-section';
 
 export default function CreateAdPage() {
     const { auth } = useAuth();
@@ -66,6 +67,7 @@ export default function CreateAdPage() {
             place_id: '',
             title: '',
             price: '',
+             ad_purpose_id: '',
             type: 'free',
             description: '',
             name: auth?.user?.name ?? '',
@@ -128,8 +130,9 @@ export default function CreateAdPage() {
                 ...(guestBrowserId ? { browser_id: guestBrowserId } : {}),
                 ...(guestReference ? { reference_number: guestReference } : {}),
                 images: values.images.map((item) => item.file),
+                ad_purpose_id: Number(values.ad_purpose_id)
             };
-
+            
             router.post(store.url(), payload, {
                 forceFormData: true,
                 preserveScroll: true,
@@ -225,6 +228,7 @@ export default function CreateAdPage() {
                             categoryError={categoryError}
                             placeError={translateError(formik.errors.place_id)}
                         />
+                        <AdPurposeSection formik={formik} />
 
                         <AdDetailsSection
                             formik={formik}

@@ -38,6 +38,7 @@ class StoreAdRequest extends FormRequest
             'reference_number' => ['nullable', 'string', 'max:100'],
             'images' => ['nullable', 'array', 'max:10'],
             'images.*' => ['image', 'max:5120'],
+            'ad_purpose_id'=>['required'],
         ];
     }
 }

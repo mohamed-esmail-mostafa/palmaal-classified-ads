@@ -39,6 +39,7 @@ export interface CreateAdFormValues {
     phone: string;
     whatsup: string;
     images: AdImageItem[];
+    ad_purpose_id:string
 }
 
 export const MAX_AD_IMAGES = 10;

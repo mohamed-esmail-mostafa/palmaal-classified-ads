@@ -38,6 +38,7 @@ class Ad extends Model
         'reason',
         'start_date',
         'end_date',
+        'ad_purpose_id',
     ];
 
     /**

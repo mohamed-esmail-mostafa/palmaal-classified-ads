@@ -153,5 +153,13 @@
     "ad_updated": "Ad updated successfully",
     "ad_update_error": "Failed to update ad. Please check the fields.",
     "ad_deleted": "Ad deleted successfully",
-    "ad_delete_error": "Failed to delete ad. Please try again."
+    "ad_delete_error": "Failed to delete ad. Please try again.",
+    "section_ad_purpose": "Ad Purpose",
+    "ad_purpose_description": "Choose the purpose of your advertisement",
+    "ad_purpose": "Ad Type",
+    "select_ad_purpose": "Select ad purpose",
+    "loading": "Loading...",
+    "sale": "Sale",
+    "buy": "Buy",
+    "exchange": "Exchange"
 }
