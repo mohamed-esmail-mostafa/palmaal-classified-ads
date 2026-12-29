@@ -22,6 +22,7 @@ import {
     type HomePlace,
 } from './components/home-types';
 import useSettings from '@/hooks/settings/use-settings';
+import PWAinstallBtn from '@/components/pwa-install-btn';
 
 export default function HomePage() {
     const { isArabic, tHome } = useTranslations();
@@ -215,6 +216,7 @@ export default function HomePage() {
             />
 
             <HomeBottomNav />
+            <PWAinstallBtn />
 
             <HomeAdDetailDialog
                 ad={activeAd}

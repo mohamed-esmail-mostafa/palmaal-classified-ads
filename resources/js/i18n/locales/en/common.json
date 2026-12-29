@@ -53,5 +53,6 @@
     "remove": "Remove",
     "upload-image": "Click or drag image to upload",
     "file-size-limit": "PNG, JPG, WEBP up to 5MB",
-    "choose-file": "Choose File"
+    "choose-file": "Choose File",
+    "install-app":"Install App"
 }

@@ -53,5 +53,6 @@
     "remove": "إزالة",
     "upload-image": "انقر أو اسحب الصورة للرفع",
     "file-size-limit": "PNG, JPG, WEBP بحد أقصى 5 ميجابايت",
-    "choose-file": "اختر ملف"
+    "choose-file": "اختر ملف",
+    "install-app":" تثبت التطبيق "
 }
