@@ -28,8 +28,8 @@ import AdPurposeSection from './components/ad-purpose-section';
 export default function CreateAdPage() {
     const { auth } = useAuth();
     const { isArabic, tAds } = useTranslations();
-    const {adsPurpose}=useAdPurpose()
-    console.log("adsPurpose",adsPurpose)
+    const { adsPurpose } = useAdPurpose()
+    console.log("adsPurpose", adsPurpose)
 
     const {
         categories,
@@ -67,7 +67,7 @@ export default function CreateAdPage() {
             place_id: '',
             title: '',
             price: '',
-             ad_purpose_id: '',
+            ad_purpose_id: '',
             type: 'free',
             description: '',
             name: auth?.user?.name ?? '',
@@ -82,16 +82,13 @@ export default function CreateAdPage() {
     const validationSchema = Yup.object({
         title: Yup.string().required('title_required').max(255, 'max_255'),
         category_id: Yup.string().required('category_required'),
-        price: Yup.string()
+        price: Yup.number()
             .nullable()
-            .test('valid-price', 'invalid_price', (value) => {
-                if (!value || value.trim() === '') {
-                    return true;
-                }
-
-                const parsed = Number(value);
-                return Number.isFinite(parsed) && parsed >= 0;
-            }),
+            .transform((value, originalValue) =>
+                originalValue === '' ? null : value
+            )
+            .min(0, 'invalid_price')
+            .typeError('invalid_price'),
         name: Yup.string().max(255, 'max_255'),
         email: Yup.string().email('invalid_email').max(255, 'max_255'),
         phone: Yup.string().max(50, 'max_50'),
@@ -120,7 +117,7 @@ export default function CreateAdPage() {
                 category_id: values.category_id,
                 place_id: values.place_id || null,
                 title: values.title.trim(),
-                price: values.price.trim() || null,
+                price: values.price === '' ? null : Number(values.price),
                 type: values.type,
                 description: values.description.trim() || null,
                 name: values.name.trim() || null,
@@ -132,7 +129,7 @@ export default function CreateAdPage() {
                 images: values.images.map((item) => item.file),
                 ad_purpose_id: Number(values.ad_purpose_id)
             };
-            
+
             router.post(store.url(), payload, {
                 forceFormData: true,
                 preserveScroll: true,
@@ -140,8 +137,8 @@ export default function CreateAdPage() {
                     toast.success(tAds('ad_created'), {
                         description: guestReference
                             ? tAds('ad_created_ref', {
-                                  reference: guestReference,
-                              })
+                                reference: guestReference,
+                            })
                             : undefined,
                     });
                     revokeImages(values.images);

@@ -243,4 +243,11 @@ class CategoryService
 
         return is_scalar($value) ? trim((string) $value) : $fallback;
     }
+
+
+
+    public function getCategoryChildren($slug){
+        return Category::with('children')->where('slug',$slug)->firstOrFail();
+       
+    }
 }

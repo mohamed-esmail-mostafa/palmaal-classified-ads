@@ -24,7 +24,7 @@ export default defineConfig({
         wayfinder({
             formVariants: true,
         }),
-            VitePWA({
+        VitePWA({
             registerType: 'autoUpdate',
 
             manifest: {

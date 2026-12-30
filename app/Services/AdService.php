@@ -14,52 +14,51 @@ use Throwable;
 
 class AdService
 {
-    public function __construct(protected CloudinaryService $cloudinaryService) {}
+    public function __construct(protected CloudinaryService $cloudinaryService)
+    {
+    }
 
     /**
      * @param  array<string, mixed>  $data
      * @param  array<int, UploadedFile>  $images
      */
+
     public function create(array $data, array $images = [], ?User $user = null): Ad
     {
-      
         $uploadedPublicIds = [];
 
         try {
             return DB::transaction(function () use ($data, $images, $user, &$uploadedPublicIds): Ad {
-                $title = $this->normalizeString($data, 'title') ?? 'ad';
-                $browserId = $user === null
-                    ? ($this->normalizeString($data, 'browser_id') ?? $this->generateBrowserId())
-                    : null;
+                $title = $data['title'];
 
-                $requestedReference = $this->normalizeString($data, 'reference_number');
-                $referenceNumber = $this->resolveUniqueReferenceNumber($requestedReference, $browserId);
+                $browserId = $user
+                    ? null
+                    : ($data['browser_id'] ?? $this->generateBrowserId());
 
-                $ad = Ad::query()->create([
+                $referenceNumber = $this->resolveUniqueReferenceNumber(
+                    $data['reference_number'] ?? null,
+                    $browserId
+                );
+
+                $ad = Ad::create([
+                    ...$data,
                     'user_id' => $user?->id,
-                    'category_id' => $this->normalizeInt($data, 'category_id'),
-                    'place_id' => $this->normalizeInt($data, 'place_id'),
-                    'ad_purpose_id'=> $this->normalizeInt($data, 'ad_purpose_id'),
-                    'reference_number' => $referenceNumber,
                     'browser_id' => $browserId,
-                    'name' => $this->normalizeString($data, 'name') ?? $user?->name,
-                    'email' => $this->normalizeString($data, 'email') ?? $user?->email,
-                    'phone' => $this->normalizeString($data, 'phone'),
-                    'whatsup' => $this->normalizeString($data, 'whatsup'),
-                    'title' => $title,
+                    'reference_number' => $referenceNumber,
                     'slug' => $this->generateUniqueSlug($title),
-                    'price' => $this->normalizeDecimal($data, 'price'),
-                    'description' => $this->normalizeString($data, 'description'),
-                    'type' => $this->normalizeType($data),
+                    'name' => $data['name'] ?? $user?->name,
+                    'email' => $data['email'] ?? $user?->email,
+                    'type' => $data['type'] ?? 'free',
                     'featured' => false,
                     'published' => false,
                     'status' => 'pending',
                 ]);
 
                 foreach ($images as $image) {
-                    $uploaded = $this->cloudinaryService->uploadToCloudinary($image, 'ads');
+                    $uploaded = $this->cloudinaryService
+                        ->uploadToCloudinary($image, 'ads');
 
-                    if (! $uploaded) {
+                    if (!$uploaded) {
                         throw ValidationException::withMessages([
                             'images' => __('Failed to upload image to Cloudinary.'),
                         ]);
@@ -71,7 +70,7 @@ class AdService
                         'image' => $uploaded['url'],
                         'image_id' => $uploaded['public_id'],
                         'type' => 'image',
-                        'size' => (string) ($image->getSize() ?: 0),
+                        'size' => (string) $image->getSize(),
                     ]);
                 }
 
@@ -86,6 +85,7 @@ class AdService
         }
     }
 
+
     private function generateUniqueSlug(string $title): string
     {
         $slug = Str::slug($title);
@@ -98,7 +98,7 @@ class AdService
         $counter = 1;
 
         while (Ad::query()->where('slug', $slug)->exists()) {
-            $slug = $originalSlug.'-'.$counter;
+            $slug = $originalSlug . '-' . $counter;
             $counter++;
         }
 
@@ -107,21 +107,21 @@ class AdService
 
     private function generateBrowserId(): string
     {
-        return 'BRW-'.strtoupper(Str::random(12));
+        return 'BRW-' . strtoupper(Str::random(12));
     }
 
     private function resolveUniqueReferenceNumber(?string $requestedReference, ?string $browserId): string
     {
         $candidate = $requestedReference;
 
-        if ($candidate !== null && ! Ad::query()->where('reference_number', $candidate)->exists()) {
+        if ($candidate !== null && !Ad::query()->where('reference_number', $candidate)->exists()) {
             return $candidate;
         }
 
         $prefix = $browserId !== null ? Str::upper(Str::limit(preg_replace('/[^A-Za-z0-9]/', '', $browserId) ?: 'BRW', 10, '')) : 'AD';
 
         do {
-            $generated = $prefix.'-'.now()->format('Ymd').'-'.strtoupper(Str::random(6));
+            $generated = $prefix . '-' . now()->format('Ymd') . '-' . strtoupper(Str::random(6));
         } while (Ad::query()->where('reference_number', $generated)->exists());
 
         return $generated;
@@ -132,7 +132,7 @@ class AdService
      */
     private function normalizeString(array $data, string $key): ?string
     {
-        if (! array_key_exists($key, $data)) {
+        if (!array_key_exists($key, $data)) {
             return null;
         }
 
@@ -150,7 +150,7 @@ class AdService
      */
     private function normalizeInt(array $data, string $key): ?int
     {
-        if (! array_key_exists($key, $data)) {
+        if (!array_key_exists($key, $data)) {
             return null;
         }
 
@@ -168,7 +168,7 @@ class AdService
      */
     private function normalizeDecimal(array $data, string $key): ?string
     {
-        if (! array_key_exists($key, $data)) {
+        if (!array_key_exists($key, $data)) {
             return null;
         }
 
@@ -262,9 +262,9 @@ class AdService
             $status = $data['status'];
             if (is_string($status) && in_array($status, ['pending', 'approved', 'rejected'], true)) {
                 $attributes['status'] = $status;
-                if ($status === 'approved' && ! array_key_exists('published', $data)) {
+                if ($status === 'approved' && !array_key_exists('published', $data)) {
                     $attributes['published'] = true;
-                } elseif ($status === 'rejected' && ! array_key_exists('published', $data)) {
+                } elseif ($status === 'rejected' && !array_key_exists('published', $data)) {
                     $attributes['published'] = false;
                 }
             }

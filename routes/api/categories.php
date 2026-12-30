@@ -5,4 +5,5 @@ use Illuminate\Support\Facades\Route;
 
 Route::controller(CategoryController::class)->group(function () {
     Route::get('/categories', 'getCategories');
+    Route::get("/get/category/{slug}/children" , 'getCategoryChildren');
 });

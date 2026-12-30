@@ -49,4 +49,11 @@ class CategoryController extends Controller
 
         return back();
     }
+
+
+    // showSubCategories
+    public function showSubCategories($slug){
+    
+        return Inertia::render('categories/children',['slug' => $slug]);
+    }
 }

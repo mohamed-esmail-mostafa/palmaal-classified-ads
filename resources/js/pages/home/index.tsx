@@ -160,10 +160,7 @@ export default function HomePage() {
         >
             <Head title={tHome('brand_name')} />
 
-            <HomeHeader
-                searchQuery={searchQuery}
-                onSearchChange={setSearchQuery}
-            />
+            <HomeHeader />
 
             <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 py-6 sm:px-6 sm:py-8">
                 <HomeBanners />
@@ -179,16 +176,7 @@ export default function HomePage() {
                     onSelectPlace={setSelectedPlaceId}
                 />
 
-                <HomeCategoriesSection
-                    categories={categoryList}
-                    isLoading={categoriesLoading}
-                    isError={categoriesIsError}
-                    onRetry={() => {
-                        void categoriesRefetch();
-                    }}
-                    selectedCategoryId={selectedCategoryId}
-                    onSelectCategory={setSelectedCategoryId}
-                />
+                <HomeCategoriesSection />
 
                 <HomeGuestCta />
 

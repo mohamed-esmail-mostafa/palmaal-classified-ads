@@ -14,28 +14,15 @@ interface HomeHeaderProps {
     onSearchChange: (value: string) => void;
 }
 
-export default function HomeHeader({
-    searchQuery,
-    onSearchChange,
-}: HomeHeaderProps) {
+export default function HomeHeader() {
     const { toggleLanguage, toggleTheme, appearance } = useImports();
     const { isArabic, tHome } = useTranslations();
 
     return (
         <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-white/95 backdrop-blur-md dark:border-gray-800 dark:bg-gray-900/95">
             <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-                {/* Brand */}
-                {/* <Link
-                    href={home()}
-                    className="flex shrink-0 items-center gap-2.5"
-                >
-                    <div className="flex size-9 items-center justify-center rounded-xl bg-primary text-primary-foreground shadow-xs">
-                        <Sparkles className="size-4" />
-                    </div>
-                    <span className="text-lg font-bold tracking-tight text-foreground">
-                        {tHome('brand_name')}
-                    </span>
-                </Link> */}
+               
+             
                 <AppLogo />
 
                 {/* Search Bar */}
@@ -44,15 +31,15 @@ export default function HomeHeader({
                         <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
                         <Input
                             type="search"
-                            value={searchQuery}
-                            onChange={(event) =>
-                                onSearchChange(event.target.value)
-                            }
+                            // value={searchQuery}
+                            // onChange={(event) =>
+                            //     onSearchChange(event.target.value)
+                            // }
                             placeholder={tHome('search_placeholder')}
                             aria-label={tHome('search_placeholder')}
                             className="h-10 rounded-full bg-muted/40 ps-10 pe-10 focus:bg-background"
                         />
-                        {searchQuery && (
+                        {/* {searchQuery && (
                             <button
                                 type="button"
                                 onClick={() => onSearchChange('')}
@@ -61,7 +48,7 @@ export default function HomeHeader({
                             >
                                 <X className="size-3.5" />
                             </button>
-                        )}
+                        )} */}
                     </div>
                 </div>
 

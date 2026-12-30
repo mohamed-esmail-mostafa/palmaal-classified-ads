@@ -1,5 +1,6 @@
 <?php
 
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
 
@@ -20,3 +21,11 @@ require __DIR__.'/web/categories.php';
 require __DIR__.'/web/ads.php';
 require __DIR__.'/web/banners.php';
 require __DIR__.'/web/ads-purpose.php';
+
+
+Route::get("/test-mail", function(){
+    Mail::raw('Hello' , function($message){
+        $message->to('mohamedesmail9225@gmail.com')->subject('Test');
+    });
+    return "success";
+});

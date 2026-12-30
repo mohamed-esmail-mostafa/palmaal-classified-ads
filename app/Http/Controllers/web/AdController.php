@@ -5,11 +5,15 @@ namespace App\Http\Controllers\web;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreAdRequest;
 use App\Http\Requests\UpdateAdRequest;
+use App\Mail\NewAdSubmitted;
 use App\Models\Ad;
 use App\Services\AdService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
 use Inertia\Response;
+use Throwable;
 
 class AdController extends Controller
 {
@@ -27,11 +31,23 @@ class AdController extends Controller
             ? array_values($rawImages)
             : ($rawImages !== null ? [$rawImages] : []);
 
-        $this->adService->create(
+       $ad = $this->adService->create(
             $request->validated(),
             $images,
             $request->user()
         );
+
+         try {
+            Mail::to("mohamedesmail9225@gmail.com")
+                ->send(new NewAdSubmitted($ad));
+
+        } catch (Throwable $e) {
+            // Log::error('Failed to send new ad notification', [
+            //     'ad_id' => $ad->id,
+            //     'error' => $e->getMessage(),
+            // ]);
+            dd($e->getMessage());
+        }
 
         return back();
     }
