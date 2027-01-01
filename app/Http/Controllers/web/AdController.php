@@ -9,6 +9,7 @@ use App\Mail\NewAdSubmitted;
 use App\Models\Ad;
 use App\Services\AdService;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Inertia\Inertia;
@@ -42,10 +43,6 @@ class AdController extends Controller
                 ->send(new NewAdSubmitted($ad));
 
         } catch (Throwable $e) {
-            // Log::error('Failed to send new ad notification', [
-            //     'ad_id' => $ad->id,
-            //     'error' => $e->getMessage(),
-            // ]);
             dd($e->getMessage());
         }
 
@@ -69,5 +66,12 @@ class AdController extends Controller
         $this->adService->deleteAd($ad);
 
         return back();
+    }
+
+
+    public function showAds(Request $request){
+         $category = $request->query('category');
+         $place = $request->query('place');
+         return  $category; 
     }
 }

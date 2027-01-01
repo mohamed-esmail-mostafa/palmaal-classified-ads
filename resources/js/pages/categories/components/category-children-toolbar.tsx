@@ -27,33 +27,9 @@ export default function CategoryChildrenToolbar({
     const isFiltered = searchQuery.trim().length > 0;
 
     return (
-        <div className="flex flex-col gap-4 rounded-2xl border border-border/80 bg-card p-4 shadow-xs sm:p-5">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-                <div className="space-y-1">
-                    <div className="flex flex-wrap items-center gap-2.5">
-                        <h2 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">
-                            {tCategories('subcategories_heading')}
-                        </h2>
-                        <Badge
-                            variant="secondary"
-                            className="bg-primary/10 text-primary tabular-nums hover:bg-primary/15"
-                        >
-                            {isFiltered
-                                ? tCategories('filtered_results_count', {
-                                      count: filteredCount,
-                                      total: totalCount,
-                                  })
-                                : tCategories('subcategories_count', {
-                                      count: totalCount,
-                                  })}
-                        </Badge>
-                    </div>
-                    <p className="text-sm text-muted-foreground">
-                        {tCategories('subcategories_subheading')}
-                    </p>
-                </div>
+        <>
 
-                {/* View Switcher */}
+            <section className='flex '>
                 <div
                     role="group"
                     aria-label={tCategories('view_mode_label')}
@@ -89,36 +65,41 @@ export default function CategoryChildrenToolbar({
                         <span>{tCategories('view_grid')}</span>
                     </Button>
                 </div>
-            </div>
 
-            {totalCount > 0 && (
-                <div className="relative">
-                    <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                    <Input
-                        type="search"
-                        value={searchQuery}
-                        onChange={(event) => onSearchChange(event.target.value)}
-                        placeholder={tCategories(
-                            'search_subcategories_placeholder',
+
+
+
+                {totalCount > 0 && (
+                    <div className="relative flex-1">
+                        <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+                        <Input
+                            type="search"
+                            value={searchQuery}
+                            onChange={(event) => onSearchChange(event.target.value)}
+                            placeholder={tCategories(
+                                'search_subcategories_placeholder',
+                            )}
+                            aria-label={tCategories(
+                                'search_subcategories_placeholder',
+                            )}
+                            className="h-10 rounded-xl bg-background ps-10 pe-10"
+                        />
+                        {isFiltered && (
+                            <button
+                                type="button"
+                                onClick={() => onSearchChange('')}
+                                aria-label={tCategories('clear_search')}
+                                title={tCategories('clear_search')}
+                                className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+                            >
+                                <X className="size-3.5" />
+                            </button>
                         )}
-                        aria-label={tCategories(
-                            'search_subcategories_placeholder',
-                        )}
-                        className="h-10 rounded-xl bg-background ps-10 pe-10"
-                    />
-                    {isFiltered && (
-                        <button
-                            type="button"
-                            onClick={() => onSearchChange('')}
-                            aria-label={tCategories('clear_search')}
-                            title={tCategories('clear_search')}
-                            className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                        >
-                            <X className="size-3.5" />
-                        </button>
-                    )}
-                </div>
-            )}
-        </div>
+                    </div>
+                )}
+            </section>
+
+        </>
+
     );
 }
