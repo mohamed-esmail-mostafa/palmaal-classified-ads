@@ -1,8 +1,10 @@
+import useTranslations from '@/hooks/use-translations'
 import { Category } from '@/types/category'
 import { Link } from '@inertiajs/react'
 import React from 'react'
 
 export default function HomeCategoryItem({ category }:{category:Category}) {
+    const {isArabic}=useTranslations()
     return (
         <Link
             key={category.id}
@@ -17,8 +19,8 @@ export default function HomeCategoryItem({ category }:{category:Category}) {
                         className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110"
                     />
                 ) : (
-                    <span className="text-3xl text-muted-foreground">
-                        <i className="ri-folder-3-line" />
+                     <span className="px-3 text-center text-xl font-bold text-primary/70 transition-all duration-300 group-hover:scale-110 group-hover:text-primary">
+                        {isArabic ? category.title_ar : category.title_en }
                     </span>
                 )}
             </div>

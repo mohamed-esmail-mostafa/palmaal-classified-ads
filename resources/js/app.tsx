@@ -11,6 +11,7 @@ import "@/i18n/index";
 import QueryProvider from './providers/query-provider';
 const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
 import { registerSW } from 'virtual:pwa-register';
+import Loader from './components/ui/loader';
 
 
 
@@ -52,13 +53,15 @@ void createInertiaApp({
                <TooltipProvider delayDuration={0}>
                 {app}
                 <Toaster />
+                <Loader />
             </TooltipProvider>
          </QueryProvider>
         );
     },
-    progress: {
-        color: '#4B5563',
-    },
+    // progress: {
+    //     color: '#4B5563',
+    // },
+    progress: false
 });
 
 // This will set light / dark mode on load...

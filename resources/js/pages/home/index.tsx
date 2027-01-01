@@ -23,6 +23,7 @@ import {
 } from './components/home-types';
 import useSettings from '@/hooks/settings/use-settings';
 import PWAinstallBtn from '@/components/pwa-install-btn';
+import Loader from '@/components/ui/loader';
 
 export default function HomePage() {
     const { isArabic, tHome } = useTranslations();
@@ -161,6 +162,7 @@ export default function HomePage() {
             <Head title={tHome('brand_name')} />
 
             <HomeHeader />
+            <Loader />
 
             <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-4 py-6 sm:px-6 sm:py-8">
                 <HomeBanners />

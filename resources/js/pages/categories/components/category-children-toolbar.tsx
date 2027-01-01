@@ -29,7 +29,7 @@ export default function CategoryChildrenToolbar({
     return (
         <>
 
-            <section className='flex '>
+            <section className='flex flex-col gap-2 '>
                 <div
                     role="group"
                     aria-label={tCategories('view_mode_label')}
@@ -65,9 +65,6 @@ export default function CategoryChildrenToolbar({
                         <span>{tCategories('view_grid')}</span>
                     </Button>
                 </div>
-
-
-
 
                 {totalCount > 0 && (
                     <div className="relative flex-1">

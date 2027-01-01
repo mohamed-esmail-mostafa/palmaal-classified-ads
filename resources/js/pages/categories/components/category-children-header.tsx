@@ -42,10 +42,10 @@ export default function CategoryChildrenHeader({ category, childrenCount }: Cate
             </nav>
 
             {/* Category Hero */}
-            <section className="relative overflow-hidden rounded-3xl border border-border/80 bg-card p-6 shadow-sm sm:p-8">
+            <section className="relative overflow-hidden rounded-md border border-border/80 bg-card p-1  sm:p-1">
                
-                <div className="relative z-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
-                    <div className='flex items-center gap-3'>
+                <div className="relative z-10 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                    <div className='flex items-center gap-2'>
                         <CategoryImagePreview
                             image={category.image}
                             title={title}

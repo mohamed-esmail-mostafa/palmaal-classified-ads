@@ -117,7 +117,7 @@ export default function Register({ passwordRules }: Props) {
     );
 }
 
-Register.layout = {
-    title: 'Create an account',
-    description: 'Enter your details below to create your account',
-};
+// Register.layout = {
+//     title: 'Create an account',
+//     description: 'Enter your details below to create your account',
+// };
