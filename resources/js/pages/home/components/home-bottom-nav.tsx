@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Home, Plus, User } from 'lucide-react';
+import { Bookmark, Home, Plus, User } from 'lucide-react';
 import { createAdPage } from '@/actions/App/Http/Controllers/web/AdController';
 import useAuth from '@/hooks/use-auth';
 import useTranslations from '@/hooks/use-translations';
@@ -34,6 +34,18 @@ export default function HomeBottomNav() {
                         {/* Center Spacer */}
                         <div className="w-20" />
 
+
+
+ <Link
+                            href={'/favorites/page'}
+                            className="flex min-w-16 flex-col items-center justify-center gap-0.5 text-muted-foreground transition-colors hover:text-foreground"
+                        >
+                            <Bookmark className="size-5" />
+                            <span className="text-[11px] font-medium">
+                                {tHome('nav_favorites')}
+                            </span>
+                        </Link>
+
                         {/* Account */}
                         <Link
                             href={accountHref}
@@ -44,6 +56,8 @@ export default function HomeBottomNav() {
                                 {tHome('nav_account')}
                             </span>
                         </Link>
+
+                       
                     </div>
                 </div>
 

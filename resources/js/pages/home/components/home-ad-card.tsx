@@ -1,10 +1,14 @@
 import {
+    Bookmark,
     Eye,
     ImageIcon,
     Images,
     MapPin,
     MessageCircle,
     Phone,
+    Save,
+    SaveIcon,
+    SaveOff,
     Sparkles,
     Tag,
 } from 'lucide-react';
@@ -20,12 +24,17 @@ import {
     type HomeCategory,
     type HomePlace,
 } from './home-types';
+import axios from 'axios';
+import { useState } from 'react';
+import { getDeviceId } from '@/lib/device-id';
+import { toast } from 'sonner';
 
 interface HomeAdCardProps {
     ad: HomeAd;
     category?: HomeCategory;
     place?: HomePlace;
     onSelectAd: (ad: HomeAd) => void;
+    isFavorite?: boolean;
 }
 
 export default function HomeAdCard({
@@ -33,11 +42,44 @@ export default function HomeAdCard({
     category,
     place,
     onSelectAd,
+    isFavorite = false,
 }: HomeAdCardProps) {
     const { isArabic, tHome } = useTranslations();
-
     const coverImage = ad.images?.[0]?.image ?? null;
     const imagesCount = ad.images?.length ?? 0;
+
+    const [favorite, setFavorite] = useState(isFavorite);
+    const [favoriteLoading, setFavoriteLoading] = useState(false);
+
+   const addAddtoFav = async () => {
+        if (favoriteLoading) return;
+
+        setFavoriteLoading(true);
+
+        try {
+            const response = await axios.post(
+                `/api/favorites/${ad.id}`,
+                {},
+                {
+                    headers: {
+                        'X-Device-Id': getDeviceId(),
+                    },
+                }
+            );
+
+            setFavorite(true);
+
+          
+
+            toast.success(tHome('favorite_added'),);
+
+        } catch (error: any) {
+            toast.error(tHome('favorite_error'),);
+        } finally {
+            setFavoriteLoading(false);
+        }
+    };
+
 
     return (
         <Card className="group flex flex-col overflow-hidden border-gray-200/80 py-0 shadow-xs transition-all hover:-translate-y-0.5 hover:shadow-md dark:border-gray-800">
@@ -58,6 +100,8 @@ export default function HomeAdCard({
                         <ImageIcon className="size-10" />
                     </div>
                 )}
+
+               
 
                 <div className="absolute start-2.5 top-2.5 flex flex-wrap gap-1.5">
                     {ad.featured && (
@@ -86,6 +130,28 @@ export default function HomeAdCard({
                     </Badge>
                 )}
             </button>
+
+                <div className="absolute inset-e-3 top-3 z-10">
+
+                <Button
+                    type="button"
+                    variant="secondary"
+                    size="icon"
+                    disabled={favoriteLoading}
+                    onClick={addAddtoFav}
+                    aria-label={tHome('add_to_favorites')}
+                    className="size-9 rounded-full shadow-md"
+                >
+                    <Bookmark
+                        className={`size-4 transition-colors ${
+                            favorite
+                                ? 'fill-primary text-primary'
+                                : ''
+                        }`}
+                    />
+                </Button>
+
+            </div>
 
             <CardContent className="flex flex-1 flex-col justify-between gap-3 p-4">
                 <div className="space-y-2">

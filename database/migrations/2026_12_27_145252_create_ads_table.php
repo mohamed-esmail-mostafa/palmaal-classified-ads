@@ -24,7 +24,7 @@ return new class extends Migration
                 ->constrained()
                 ->nullOnDelete();
 
-                $table->foreignId('place_id')
+            $table->foreignId('place_id')
                 ->nullable()
                 ->constrained('places')
                 ->nullOnDelete();
@@ -32,6 +32,9 @@ return new class extends Migration
             $table->string('browser_id')
                 ->nullable()
                 ->index();
+
+            $table->foreignId('ad_purpose_id')->nullable()->constrained('ad_purposes')
+                ->restrictOnDelete();
 
             // Ad reference
             $table->string('reference_number')->unique()->nullable();

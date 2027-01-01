@@ -79,5 +79,11 @@
     "footer_rights": "© {{year}} بالمَال. جميع الحقوق محفوظة.",
     "nav_home": "الرئيسية",
     "nav_add_ad": "أضف إعلان",
-    "nav_account": "حسابي"
+    "nav_account": "حسابي",
+    "add_to_favorites": "أضف للمفضلة",
+    "favorite_added": "تمت إضافة الإعلان للمفضلة بنجاح",
+    "favorite_already_added": "الإعلان موجود بالفعل في المفضلة",
+    "favorite_removed": "تم حذف الإعلان من المفضلة",
+    "favorite_error": "حدث خطأ، حاول مرة أخرى",
+    "nav_favorites":" المحفوظات "
 }

@@ -12,3 +12,4 @@ require __DIR__.'/api/places.php';
 require __DIR__.'/api/ads.php';
 require __DIR__.'/api/banners.php';
 require __DIR__.'/api/ads-purpose.php';
+require __DIR__.'/api/favorites.php';

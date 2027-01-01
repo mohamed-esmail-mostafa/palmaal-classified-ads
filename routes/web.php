@@ -21,11 +21,12 @@ require __DIR__.'/web/categories.php';
 require __DIR__.'/web/ads.php';
 require __DIR__.'/web/banners.php';
 require __DIR__.'/web/ads-purpose.php';
+require __DIR__.'/web/favorites.php';
 
-
-Route::get("/test-mail", function(){
-    Mail::raw('Hello' , function($message){
+Route::get('/test-mail', function () {
+    Mail::raw('Hello', function ($message) {
         $message->to('mohamedesmail9225@gmail.com')->subject('Test');
     });
-    return "success";
+
+    return 'success';
 });
