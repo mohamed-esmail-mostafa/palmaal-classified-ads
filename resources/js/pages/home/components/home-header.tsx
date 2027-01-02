@@ -8,6 +8,7 @@ import useTranslations from '@/hooks/use-translations';
 import { createAdPage } from '@/actions/App/Http/Controllers/web/AdController';
 import { home } from '@/routes';
 import AppLogo from '@/components/app-logo';
+import HomeSearchBar from './home-search-bar';
 
 interface HomeHeaderProps {
     searchQuery: string;
@@ -26,31 +27,8 @@ export default function HomeHeader() {
                 <AppLogo />
 
                 {/* Search Bar */}
-                <div className="order-3 w-full md:order-2 md:max-w-md md:flex-1 lg:max-w-xl">
-                    <div className="relative">
-                        <Search className="pointer-events-none absolute start-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-                        <Input
-                            type="search"
-                            // value={searchQuery}
-                            // onChange={(event) =>
-                            //     onSearchChange(event.target.value)
-                            // }
-                            placeholder={tHome('search_placeholder')}
-                            aria-label={tHome('search_placeholder')}
-                            className="h-10 rounded-full bg-muted/40 ps-10 pe-10 focus:bg-background"
-                        />
-                        {/* {searchQuery && (
-                            <button
-                                type="button"
-                                onClick={() => onSearchChange('')}
-                                aria-label={tHome('clear_search')}
-                                className="absolute end-3 top-1/2 -translate-y-1/2 rounded-full p-1 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
-                            >
-                                <X className="size-3.5" />
-                            </button>
-                        )} */}
-                    </div>
-                </div>
+                
+                <HomeSearchBar />
 
                 {/* Actions */}
                 <div className="order-2 flex items-center gap-2 md:order-3">

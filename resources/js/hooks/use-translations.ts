@@ -13,6 +13,7 @@ export default function useTranslations() {
     const { t: tHome } = useTranslation('home');
     const { t: tBanners } = useTranslation('banners');
     const { t: tFavorites } = useTranslation('favorites');
+    const { t: tSearch } = useTranslation('search');
     return {
         t,
         i18n,
@@ -25,5 +26,6 @@ export default function useTranslations() {
         tHome,
         tBanners,
         tFavorites,
+        tSearch,
     };
 }

@@ -1,6 +1,7 @@
 {
     "brand_name": "Palmaal",
     "brand_tagline": "Your local marketplace for classifieds, places, and trusted listings.",
+    "search": "Search",
     "search_placeholder": "Search ads, titles, descriptions, or references...",
     "clear_search": "Clear search",
     "post_ad": "Post an Ad",
@@ -80,10 +81,11 @@
     "nav_home": "Home",
     "nav_add_ad": "Add Ad",
     "nav_account": "Account",
-     "add_to_favorites": "Add to favorites",
+    "add_to_favorites": "Add to favorites",
     "favorite_added": "Ad added to your favorites successfully",
     "favorite_already_added": "This ad is already in your favorites",
     "favorite_removed": "Ad removed from favorites",
     "favorite_error": "Something went wrong. Please try again.",
-    "nav_favorites":"Favorites"
+    "nav_favorites": "Favorites",
+    "nav_all_ads":"Ads"
 }

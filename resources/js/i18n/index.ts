@@ -13,6 +13,7 @@ import arAds from './locales/ar/ads.json';
 import arHome from './locales/ar/home.json';
 import arBanners from './locales/ar/banners.json';
 import arFavorites from './locales/ar/favorites.json';
+import arSearch from './locales/ar/search.json';
 
 // English Files
 import enCommon from './locales/en/common.json';
@@ -23,6 +24,7 @@ import enAds from './locales/en/ads.json';
 import enHome from './locales/en/home.json';
 import enBanners from './locales/en/banners.json';
 import enFavorites from './locales/en/favorites.json';
+import enSearch from './locales/en/search.json';
 
 i18n.use(LanguageDetector)
     .use(initReactI18next)
@@ -37,6 +39,7 @@ i18n.use(LanguageDetector)
                 home: enHome,
                 banners: enBanners,
                 favorites: enFavorites,
+                search: enSearch,
             },
             ar: {
                 common: arCommon,
@@ -47,6 +50,7 @@ i18n.use(LanguageDetector)
                 home: arHome,
                 banners: arBanners,
                 favorites: arFavorites,
+                search: arSearch,
             },
         },
         lng: 'ar',
@@ -61,6 +65,7 @@ i18n.use(LanguageDetector)
             'home',
             'banners',
             'favorites',
+            'search',
         ],
         interpolation: {
             escapeValue: false,

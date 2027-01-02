@@ -4,13 +4,13 @@ import axios from 'axios';
 import { useMemo, useState } from 'react';
 import { toast } from 'sonner';
 import { removeAdFromFav } from '@/actions/App/Http/Controllers/api/FavoriteController';
+import AdDetailsDialog from '@/components/ad-card/ad-details-dialog';
 import useCategories from '@/hooks/categories/use-categories';
 import useFavorites from '@/hooks/favorites/use-favorites';
 import usePlaces from '@/hooks/places/use-places';
 import useTranslations from '@/hooks/use-translations';
 import PublicLayout from '@/layouts/public-layout';
 import { getDeviceId } from '@/lib/device-id';
-import HomeAdDetailDialog from '@/pages/home/components/home-ad-detail-dialog';
 import {
     buildCategoryLookup,
     type HomeAd,
@@ -235,23 +235,14 @@ export default function FavoritePage() {
                 </div>
             </main>
 
-            <HomeAdDetailDialog
-                ad={activeAd}
-                category={
-                    activeAd?.category_id
-                        ? categoryLookup.get(activeAd.category_id)
-                        : undefined
-                }
-                place={
-                    activeAd?.place_id
-                        ? placeLookup.get(activeAd.place_id)
-                        : undefined
-                }
-                onOpenChange={(open) => {
+            <AdDetailsDialog
+                showDialogDetails={Boolean(activeAd)}
+                setDialogDetails={(open: boolean) => {
                     if (!open) {
                         setActiveAd(null);
                     }
                 }}
+                adDetails={activeAd}
             />
         </PublicLayout>
     );
