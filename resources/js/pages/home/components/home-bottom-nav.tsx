@@ -1,5 +1,5 @@
 import { Link } from '@inertiajs/react';
-import { Bookmark, Home, Plus, User } from 'lucide-react';
+import { AnnoyedIcon, Bookmark, Home, Megaphone, Plus, User } from 'lucide-react';
 import { createAdPage } from '@/actions/App/Http/Controllers/web/AdController';
 import useAuth from '@/hooks/use-auth';
 import useTranslations from '@/hooks/use-translations';
@@ -48,25 +48,26 @@ export default function HomeBottomNav() {
 
 
 
- <Link
-                    href={createAdPage()}
-                    aria-label={tHome('nav_add_ad')}
-                 
-                >
-                    <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background transition-transform active:scale-95">
-                        <Plus className="size-6" />
-                    </span>
-                    <span className="mt-0.5 text-[10px] font-semibold text-foreground">
-                        {tHome('nav_add_ad')}
-                    </span>
-                </Link>
+                        <Link
+                            href={createAdPage()}
+                            aria-label={tHome('nav_add_ad')}
+                            className='mb-5'
+                        >
+                            <span className="flex size-14 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-4 ring-background transition-transform active:scale-95">
+                                <Plus className="size-6" />
+                            </span>
+                            <span className="mt-0.5 text-[10px] font-semibold text-foreground">
+                                {tHome('nav_add_ad')}
+                            </span>
+                        </Link>
 
 
-                         <Link
+                        <Link
                             href={'/show/ads'}
                             className="flex min-w-16 flex-col items-center justify-center gap-0.5 text-muted-foreground transition-colors hover:text-foreground"
                         >
-                            <Bookmark className="size-5" />
+                            
+                            <Megaphone className="size-5" />
                             <span className="text-[11px] font-medium">
                                 {tHome('nav_all_ads')}
                             </span>
@@ -74,7 +75,7 @@ export default function HomeBottomNav() {
 
                         {/* Account */}
                         <Link
-                            href={accountHref}
+                            href={'/profile'}
                             className="flex min-w-16 flex-col items-center justify-center gap-0.5 text-muted-foreground transition-colors hover:text-foreground"
                         >
                             <User className="size-5" />
@@ -88,7 +89,7 @@ export default function HomeBottomNav() {
                 </div>
 
                 {/* Center Add Ad Button */}
-               
+
             </div>
         </nav>
     );

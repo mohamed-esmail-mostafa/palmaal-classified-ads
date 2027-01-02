@@ -1,7 +1,8 @@
+import PublicLayout from '@/layouts/public-layout'
 import React from 'react'
 
 export default function adsPage() {
   return (
-    <div>ads</div>
+    <PublicLayout>Show All Ads</PublicLayout>
   )
 }

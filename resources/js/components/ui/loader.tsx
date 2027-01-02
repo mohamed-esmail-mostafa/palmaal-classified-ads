@@ -42,14 +42,10 @@ export default function Loader() {
                                     border-transparent border-t-primary
                                     animate-spin" />
 
-                    {/* <HeartPulse
-                        className="h-7 w-7 text-emerald-600"
-                        strokeWidth={2}
-                    /> */}
                     <img src={"/favicon.jpeg"} alt={"Palmaal"} />
                 </div>
 
-                <div className="space-y-1 text-center">
+                {/* <div className="space-y-1 text-center">
                     <p className="text-sm font-semibold text-foreground">
                         {tCommon("loading-page")}
                     </p>
@@ -57,7 +53,7 @@ export default function Loader() {
                     <p className="text-xs text-muted-foreground">
                         {tCommon("please-wait")}
                     </p>
-                </div>
+                </div> */}
             </div>
         </div>
     )

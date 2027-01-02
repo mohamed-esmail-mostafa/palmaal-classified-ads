@@ -14,10 +14,9 @@ return new class extends Migration
         Schema::create('favorites', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->nullable()->constrained()->cascadeOnDelete();
-            $table->foreignId('ad_id')->constrained('ads')->cascadeOnDelete();
-            $table->string('device_id')->nullable();
+            $table->string('device_id')->nullable()->unique();
             $table->timestamps();
-            $table->unique(['user_id', 'ad_id']);
+            $table->unique('user_id');
         });
     }
 

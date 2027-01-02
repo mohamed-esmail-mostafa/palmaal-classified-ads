@@ -14,17 +14,19 @@ class Favorite extends Model
 
     protected $fillable = [
         'user_id',
-        'ad_id',
         'device_id',
     ];
 
-    public function ad(): BelongsTo
-    {
-        return $this->belongsTo(Ad::class);
-    }
+   
 
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+
+    public function items()
+    {
+        return $this->hasMany(FavoriteItem::class);
     }
 }

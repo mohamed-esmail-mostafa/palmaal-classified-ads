@@ -72,6 +72,6 @@ class AdController extends Controller
     public function showAds(Request $request){
          $category = $request->query('category');
          $place = $request->query('place');
-         return  $category; 
+         return Inertia::render("ads/ads"); 
     }
 }
