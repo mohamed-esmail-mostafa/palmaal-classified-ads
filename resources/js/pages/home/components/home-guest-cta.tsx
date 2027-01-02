@@ -15,11 +15,11 @@ export default function HomeGuestCta() {
     ];
 
     return (
-        <section className="relative overflow-hidden rounded-2xl border border-primary/20 bg-gradient-to-br from-primary/10 via-background to-amber-500/10 p-6 shadow-xs sm:p-8">
+        <section className="relative overflow-hidden rounded-2xl border border-primary/20 bg-linear-to-br from-primary/10 via-background to-primary/5 p-6  sm:p-8">
             <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
                 <div className="max-w-2xl space-y-3">
                     <Badge className="gap-1.5 bg-primary text-primary-foreground">
-                        <Zap className="size-3.5" />
+                        {/* <Zap className="size-3.5" /> */}
                         <span>{tHome('guest_cta_badge')}</span>
                     </Badge>
 

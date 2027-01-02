@@ -2,7 +2,7 @@ import { Button } from '@/components/ui/button'
 import useTranslations from '@/hooks/use-translations'
 import { Banner } from '@/pages/banners/components/banner-types'
 import { ArrowLeft, ArrowRight } from 'lucide-react'
-import React from 'react'
+
 
 export default function HomeSlide({ slide }: { slide: Banner }) {
     const { isArabic } = useTranslations()
@@ -18,18 +18,18 @@ export default function HomeSlide({ slide }: { slide: Banner }) {
                 }}
             >
                 {/* Dark overlay */}
-                <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/10" />
+                {/* <div className="absolute inset-0 bg-linear-to-r from-black/80 via-black/50 to-black/10" /> */}
 
                 <div className="relative z-10 max-w-2xl space-y-3 sm:space-y-4">
-                    <h2 className="text-2xl leading-tight font-bold tracking-tight sm:text-3xl md:text-4xl">
+                    {/* <h2 className="text-2xl leading-tight font-bold tracking-tight sm:text-3xl md:text-4xl">
                         {slide.title}
-                    </h2>
+                    </h2> */}
 
-                    {slide.description && (
+                    {/* {slide.description && (
                         <p className="max-w-xl text-sm text-white/85 sm:text-base">
                             {slide.description}
                         </p>
-                    )}
+                    )} */}
 
                     {slide.button_text &&
                         slide.button_url && (

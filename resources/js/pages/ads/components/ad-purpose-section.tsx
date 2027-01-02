@@ -19,6 +19,7 @@ import useAdPurpose from '@/hooks/ads-purpose/use-ad-purpose';
 import useTranslations from '@/hooks/use-translations';
 import { FolderTree } from 'lucide-react';
 import { FormikProps } from 'formik';
+import { Skeleton } from '@/components/ui/skeleton';
 
 interface AdPurposeFormValues {
     ad_purpose_id: string;
@@ -60,7 +61,16 @@ export default function AdPurposeSection({
                         {tAds('ad_purpose')}
                     </Label>
 
-                    <Select
+                   {adsPurposeIsLoading ? (
+                     <div className="space-y-2">
+                            <Skeleton className="h-4 w-32" />
+                            <Skeleton className="h-9 w-full" />
+                        </div>
+                   ):(
+                   <div>
+
+
+                      <Select
                         name="ad_purpose_id"
                         value={String(formik.values.ad_purpose_id || '')}
                         onValueChange={(value) =>
@@ -102,6 +112,8 @@ export default function AdPurposeSection({
                                 : undefined
                         }
                     />
+                   </div>
+                   )}
                 </div>
             </CardContent>
         </Card>

@@ -64,7 +64,7 @@ export default function HomeCategoriesSection() {
                 </div>
             ) : (
                 <div className="space-y-3">
-                    <div className="grid grid-cols-3 gap-1 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
+                    <div className="grid grid-cols-3 gap-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
                         {categories && categories.length > 0 && categories.map((category: any) => (
                            <HomeCategoryItem key={category.id} category={category} />
                         ))}

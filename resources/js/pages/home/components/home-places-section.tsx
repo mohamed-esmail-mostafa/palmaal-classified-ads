@@ -5,6 +5,8 @@ import useTranslations from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 import { getHomePlaceLabel, type HomePlace } from './home-types';
 import usePlaces from '@/hooks/places/use-places';
+import { Link } from '@inertiajs/react';
+import { Place } from '@/types/place';
 
 
 export default function HomePlacesSection() {
@@ -48,53 +50,43 @@ export default function HomePlacesSection() {
                 </div>
             ) : (
                 <div className="flex gap-3 overflow-x-auto pb-1">
-                    <button
-                        type="button"
+                    <Link href={"/show/ads"}
+                       
                         
-                        className='flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all'
+                        className='flex flex-col shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all'
                     >
                         <div
                             className='flex size-9 items-center justify-center rounded-lg'
                         >
-                            <MapPin className="size-4" />
+                            <MapPin className="size-8 text-primary" />
                         </div>
                         <span className="text-sm font-semibold">
                             {tHome('all_places')}
                         </span>
-                    </button>
+                    </Link>
 
-                    {places.map((place:any) => {
-                       
-                        const label = getHomePlaceLabel(place, isArabic);
-
-                        return (
-                            <button
+                    {places.map((place:Place) => (
+                        <Link
                                 key={place.id}
-                                type="button"
+                                href={`/show/ads?place_id=${place.id}`}
                                
-                                className='flex min-w-44 shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all'
+                                className='flex flex-col min-w-44 shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all'
                             >
                                 <div
                                     className='flex size-9 shrink-0 items-center justify-center rounded-lg'
                                 >
-                                    <MapPin className="size-4" />
+                                    <MapPin className="size-8 text-primary" />
                                 </div>
 
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-semibold">
-                                        {label}
+                                        
+                                        {isArabic ? place.name_ar : place.name_en}
                                     </p>
-                                    {place.address && (
-                                        <p
-                                            className='max-w-44 truncate text-xs'
-                                        >
-                                            {place.address}
-                                        </p>
-                                    )}
+                                   
                                 </div>
-                            </button>
-                        );
-                    })}
+                            </Link>
+                    ))}
                 </div>
             )}
         </section>
