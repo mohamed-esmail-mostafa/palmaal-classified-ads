@@ -51,7 +51,7 @@ export default function useAds(params: UseAdsParams = {}) {
         : null;
 
     return {
-        ads: data?.data,
+        ads: data,
         adsPagination: pagination,
         adsIsLoading: isLoading,
         adsIsFetching: isFetching,

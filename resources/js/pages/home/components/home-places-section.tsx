@@ -4,26 +4,12 @@ import { Skeleton } from '@/components/ui/skeleton';
 import useTranslations from '@/hooks/use-translations';
 import { cn } from '@/lib/utils';
 import { getHomePlaceLabel, type HomePlace } from './home-types';
+import usePlaces from '@/hooks/places/use-places';
 
-interface HomePlacesSectionProps {
-    places: HomePlace[];
-    isLoading: boolean;
-    isError: boolean;
-    onRetry: () => void;
-    selectedPlaceId: number | null;
-    onSelectPlace: (placeId: number | null) => void;
-}
 
-export default function HomePlacesSection({
-    places,
-    isLoading,
-    isError,
-    onRetry,
-    selectedPlaceId,
-    onSelectPlace,
-}: HomePlacesSectionProps) {
+export default function HomePlacesSection() {
     const { isArabic, tHome } = useTranslations();
-
+    const { places, placesLoading, placesIsError, placesRefetch } = usePlaces();
     return (
         <section className="space-y-4">
             <div className="flex flex-wrap items-end justify-between gap-2">
@@ -37,7 +23,7 @@ export default function HomePlacesSection({
                 </div>
             </div>
 
-            {isLoading ? (
+            {placesLoading ? (
                 <div className="flex gap-3 overflow-x-auto pb-1">
                     {Array.from({ length: 4 }).map((_, index) => (
                         <Skeleton
@@ -46,14 +32,14 @@ export default function HomePlacesSection({
                         />
                     ))}
                 </div>
-            ) : isError ? (
+            ) : placesIsError ? (
                 <div className="flex items-center justify-between rounded-xl border border-destructive/30 bg-destructive/5 px-4 py-3 text-sm text-destructive">
                     <span>{tHome('places_error')}</span>
                     <Button
                         type="button"
                         size="sm"
                         variant="outline"
-                        onClick={onRetry}
+                        onClick={()=>placesRefetch()}
                         className="gap-1.5"
                     >
                         <RefreshCw className="size-3.5" />
@@ -64,21 +50,11 @@ export default function HomePlacesSection({
                 <div className="flex gap-3 overflow-x-auto pb-1">
                     <button
                         type="button"
-                        onClick={() => onSelectPlace(null)}
-                        className={cn(
-                            'flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all',
-                            selectedPlaceId === null
-                                ? 'border-primary bg-primary text-primary-foreground shadow-xs'
-                                : 'border-gray-200/80 bg-white hover:border-primary/40 hover:bg-muted/40 dark:border-gray-800 dark:bg-gray-900',
-                        )}
+                        
+                        className='flex shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all'
                     >
                         <div
-                            className={cn(
-                                'flex size-9 items-center justify-center rounded-lg',
-                                selectedPlaceId === null
-                                    ? 'bg-white/20 text-white'
-                                    : 'bg-primary/10 text-primary',
-                            )}
+                            className='flex size-9 items-center justify-center rounded-lg'
                         >
                             <MapPin className="size-4" />
                         </div>
@@ -87,31 +63,19 @@ export default function HomePlacesSection({
                         </span>
                     </button>
 
-                    {places.map((place) => {
-                        const isSelected = selectedPlaceId === place.id;
+                    {places.map((place:any) => {
+                       
                         const label = getHomePlaceLabel(place, isArabic);
 
                         return (
                             <button
                                 key={place.id}
                                 type="button"
-                                onClick={() =>
-                                    onSelectPlace(isSelected ? null : place.id)
-                                }
-                                className={cn(
-                                    'flex min-w-44 shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all',
-                                    isSelected
-                                        ? 'border-primary bg-primary text-primary-foreground shadow-xs'
-                                        : 'border-gray-200/80 bg-white hover:border-primary/40 hover:bg-muted/40 dark:border-gray-800 dark:bg-gray-900',
-                                )}
+                               
+                                className='flex min-w-44 shrink-0 items-center gap-3 rounded-xl border px-4 py-3 text-start transition-all'
                             >
                                 <div
-                                    className={cn(
-                                        'flex size-9 shrink-0 items-center justify-center rounded-lg',
-                                        isSelected
-                                            ? 'bg-white/20 text-white'
-                                            : 'bg-primary/10 text-primary',
-                                    )}
+                                    className='flex size-9 shrink-0 items-center justify-center rounded-lg'
                                 >
                                     <MapPin className="size-4" />
                                 </div>
@@ -122,12 +86,7 @@ export default function HomePlacesSection({
                                     </p>
                                     {place.address && (
                                         <p
-                                            className={cn(
-                                                'max-w-44 truncate text-xs',
-                                                isSelected
-                                                    ? 'text-primary-foreground/80'
-                                                    : 'text-muted-foreground',
-                                            )}
+                                            className='max-w-44 truncate text-xs'
                                         >
                                             {place.address}
                                         </p>

@@ -6,15 +6,8 @@ import useTranslations from '@/hooks/use-translations';
 import { dashboard, home, login, register } from '@/routes';
 import { getHomeCategoryLabel, type HomeCategory } from './home-types';
 
-interface HomeFooterProps {
-    categories: HomeCategory[];
-    onSelectCategory: (categoryId: number) => void;
-}
 
-export default function HomeFooter({
-    categories,
-    onSelectCategory,
-}: HomeFooterProps) {
+export default function HomeFooter() {
     const { auth } = useAuth();
     const { isArabic, tHome } = useTranslations();
 
@@ -65,7 +58,7 @@ export default function HomeFooter({
                     <h3 className="text-sm font-semibold text-foreground">
                         {tHome('footer_categories')}
                     </h3>
-                    <ul className="space-y-2 text-sm text-muted-foreground">
+                    {/* <ul className="space-y-2 text-sm text-muted-foreground">
                         {categories.slice(0, 5).map((category) => (
                             <li key={category.id}>
                                 <button
@@ -84,7 +77,7 @@ export default function HomeFooter({
                                 </button>
                             </li>
                         ))}
-                    </ul>
+                    </ul> */}
                 </div>
 
                 <div className="space-y-3">
